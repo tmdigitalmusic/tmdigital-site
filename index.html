@@ -1,513 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TMDigital</title>
-
+<meta name="description" content="Bespoke consulting for the music industry. Digital strategy, data analysis, catalogue distribution and team setup from Tom Macdonald.">
 <style>
   :root {
-    --paper: #f4f2ec;
-    --ink: #1c1b18;
-    --ink-muted: #6b675d;
-    --rule: #cfcabb;
-    --rule-strong: #1c1b18;
+    --paper: #f6f3ec;
+    --ink: #1a1916;
+    --body: #4a463e;
+    --muted: #6b675d;
+    --rule: #d9d3c3;
     --highlight: #edcccc;
     --accent: #a84f63;
+    --gutter: clamp(20px, 5vw, 80px);
   }
- 
+
   * { box-sizing: border-box; }
- 
-  html, body {
+  html { scroll-behavior: smooth; }
+  body {
     margin: 0;
-    padding: 0;
     background: var(--paper);
     color: var(--ink);
     font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.6;
   }
- 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.8em 5vh 1.8em; }
- 
-  .kicker {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.7em;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 500;
+  a { color: inherit; }
+  a:hover { opacity: .7; }
+  p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+
+  /* header */
+  .site-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 32px; padding: 24px var(--gutter); border-bottom: 1px solid var(--rule);
   }
- 
-  /* masthead */
-  .masthead { padding-top: 3em; }
-  .nameplate {
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 400;
-    font-size: 4.4em;
-    letter-spacing: -0.01em;
-    line-height: 0.95;
-    margin: 0.22em 0 0.1em 0;
-    background: var(--highlight);
-    display: inline-block;
-    padding: 0 0.08em;
+  .wordmark {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
+    background: var(--highlight); font-size: 24px; line-height: 1; text-decoration: none;
   }
-  .strapline {
-    font-family: 'Courier New', Courier, monospace;
-    font-style: italic;
-    font-size: 1.15em;
-    color: var(--ink);
-    margin: 0.3em 0 0 0;
-    max-width: 30em;
-  }
-  .masthead-rule {
-    border: none;
-    border-top: 3px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
-    height: 3px;
-    margin: 1.1em 0 0 0;
-  }
- 
-  /* lede */
-  .lede { padding: 2.2em 0 0 0; max-width: 44em; }
-  .lede p {
-    font-size: 1.12em;
-    line-height: 1.7;
-    margin: 0 0 1.1em 0;
-  }
-  a.email-link {
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-  }
-  a.email-link:hover { background: var(--highlight); }
- 
-  /* nav / sections tabs */
-  nav {
-    display: flex;
-    gap: 1.6em;
-    flex-wrap: wrap;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.1em;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-top: 2.2em;
-    padding: 0.9em 0;
-    border-top: 1px solid var(--rule-strong);
-  }
-  nav span {
-    cursor: pointer;
-    color: var(--ink-muted);
-    padding: 0.1em 0.35em;
-    border-bottom: 1px solid transparent;
-  }
-  nav span:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  nav span:hover, nav span.active {
-    color: var(--ink);
-    background: var(--highlight);
-    border-bottom-color: var(--accent);
-  }
- 
-  .section { display: none; padding-top: 2.6em; }
-  .section.open { display: block; }
- 
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--rule-strong);
-    padding-bottom: 0.5em;
-    margin-bottom: 0;
-  }
-  .section-head h2 {
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 400;
-    font-size: 1.3em;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin: 0;
-  }
-  .section-head h2.highlighted {
-    background: var(--highlight);
-    padding: 0.02em 0.15em;
-    display: inline-block;
-  }
- 
-  /* chart listing for services */
-  .chart-row {
-    padding: 1.3em 0;
-  }
-  .chart-row + .chart-row { border-top: 1px solid var(--rule); }
-  .chart-row:last-of-type { border-bottom: 1px solid var(--rule); }
-  .chart-row h3 {
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: 500;
-    font-size: 1.1em;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    margin: 0 0 0.5em 0;
-  }
-  .chart-row ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.9em;
-    color: var(--ink-muted);
-    line-height: 1.85;
-    columns: 2;
-  }
-  .chart-row ul li::before { content: '– '; color: var(--rule); }
- 
-  .small-print {
-    margin-top: 1.8em;
-    padding-top: 1.2em;
-    border-top: 1px dashed var(--rule);
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.82em;
-    color: var(--ink-muted);
-    letter-spacing: 0.02em;
-  }
-  .small-print b {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink);
+  .site-header nav { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; }
+  .site-header nav a { text-decoration: none; }
+  .site-header nav a.btn-email {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
+    background: var(--ink); color: var(--paper); line-height: 1;
   }
 
- 
-  /* about / profile */
-  .byline {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.82em;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: 1.4em;
+  /* hero */
+  .hero {
+    padding: clamp(48px, 8vw, 112px) var(--gutter) 64px;
+    display: flex; flex-wrap: wrap; gap: 32px 80px; align-items: flex-end;
   }
-  .prose p {
-    font-size: 1.1em;
-    line-height: 1.75;
-    max-width: 42em;
-    margin: 0 0 1.2em 0;
+  .hero h1 { flex: 1 1 620px; min-width: 0; font-size: clamp(30px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+  .intro { flex: 1 1 360px; min-width: 0; max-width: 520px; }
+  .intro p { margin-bottom: 16px; }
+  .email-link { display: inline-block; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
+
+  /* track record */
+  .record { margin: 0 var(--gutter); border-top: 1px solid var(--ink); padding-top: 24px; }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 24px; }
+  .record-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 40px; }
+  .record-grid div { font-size: 22px; line-height: 1.25; }
+
+  /* statements */
+  .statements { padding: 64px var(--gutter) 0; display: flex; flex-wrap: wrap; gap: 32px 64px; color: var(--body); }
+  .statements p { flex: 1 1 280px; min-width: 0; }
+
+  /* sections */
+  .block { padding: 96px var(--gutter) 0; }
+  .block > h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; margin-bottom: 32px; }
+  .mark { display: inline-block; background: var(--highlight); padding: 2px 12px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px; }
+  .card { border-top: 1px solid var(--ink); padding-top: 24px; }
+  .card h3 { font-size: 20px; line-height: 1.25; margin-bottom: 16px; }
+  .card ul { display: flex; flex-direction: column; gap: 8px; color: var(--body); }
+  .fit { margin-top: 32px; padding-top: 24px; border-top: 1px dashed #cfcabb; font-size: 13px; color: var(--muted); }
+  .fit strong { color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* work */
+  .work-sub { color: var(--muted); margin: -24px 0 32px; }
+  .work-blocks { display: flex; flex-direction: column; gap: 48px; }
+  .work-block { display: flex; flex-wrap: wrap; gap: 16px 48px; border-top: 1px solid var(--rule); padding-top: 24px; }
+  .work-label { flex: 0 0 280px; min-width: 0; }
+  .work-label h3 { font-size: 20px; line-height: 1.25; color: var(--accent); }
+  .work-label p { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .work-body { flex: 1 1 480px; min-width: 0; }
+  .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 8px 24px; }
+  .names[hidden] { display: none; }
+  #all-artists { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--rule); color: var(--body); }
+  .toggle {
+    margin-top: 32px; cursor: pointer; height: 48px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 24px; border: 1px solid var(--ink); border-radius: 0; background: transparent;
+    color: var(--ink); font: inherit; font-weight: 700;
   }
- 
-  .linklist { list-style: none; padding: 0; margin: 1.6em 0 0 0; max-width: 30em; }
-  .linklist li {
-    border-top: 1px solid var(--rule);
-    padding: 0.7em 0;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.92em;
-  }
-  .linklist a { color: var(--ink); text-decoration: none; }
-  .linklist a:hover { color: var(--accent); }
-  .linklist a::after { content: ' →'; color: var(--ink-muted); }
- 
-  .artist-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 3;
-    column-gap: 1.5em;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.9em;
-    color: var(--ink);
-    line-height: 2;
-  }
-  .artist-list li { break-inside: avoid; overflow-wrap: anywhere; }
-  .artist-list li::before { content: '– '; color: var(--rule); }
- 
-  /* quotes */
-  .quote-box {
-    border-left: 3px solid var(--highlight);
-    padding: 0.2em 0 0.2em 1.4em;
-    margin-bottom: 1.8em;
-  }
-  .quote-box p {
-    font-style: italic;
-    font-size: 1.2em;
-    line-height: 1.6;
-    margin: 0.2em 0 0.8em 0;
-  }
-  .quote-box .attrib {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.82em;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
- 
+  .toggle:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .toggle svg { transition: transform .2s; }
+  .toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  /* testimonials */
+  .quotes { display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  figure { flex: 1 1 400px; min-width: 0; margin: 0; }
+  blockquote { margin: 0 0 16px; }
+  figcaption { font-size: 13px; color: var(--muted); }
+  figcaption strong { color: var(--ink); }
+
+  /* footer */
   footer {
-    margin-top: 5vh;
-    padding-top: 1em;
-    border-top: 3px solid var(--rule-strong);
-    display: flex;
-    justify-content: space-between;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.8em;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
+    margin: 96px var(--gutter) 0; padding: 48px 0; border-top: 1px solid var(--ink);
+    display: flex; flex-wrap: wrap; gap: 32px 80px; justify-content: space-between; font-size: 13px;
   }
- 
-  /* centred tab row; content block centred, copy left-aligned */
-  nav { justify-content: center; }
-  .section {
-    max-width: 34em;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-  }
-  .section .linklist { max-width: none; }
- 
-  @media (max-width: 640px) {
-    .nameplate { font-size: 2.8em; }
-    .chart-row { grid-template-columns: 1fr; }
-    .chart-row ul { columns: 1; }
-    footer { flex-direction: column; gap: 0.4em; }
-    .artist-list { columns: 2; }
+  .foot-cols { display: flex; flex-wrap: wrap; gap: 32px 80px; }
+  footer .eyebrow { margin-bottom: 16px; }
+  footer ul { display: flex; flex-direction: column; gap: 8px; }
+  .copyright { color: var(--muted); align-self: flex-end; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .toggle svg { transition: none; }
   }
 </style>
 </head>
-<body>
- 
-  <div class="wrap">
- 
-    <div class="masthead">
-      <h1 class="nameplate">TMDigital</h1>
-      <p class="strapline">Bespoke consulting for the music industry.</p>
-      <hr class="masthead-rule" />
-    </div>
- 
-    <div class="lede prose">
-      <p>Hello, I'm Tom — a London born, Yorkshire raised, Los Angeles based music and marketing executive, with 20 years experience building and leading digital strategy for independent music.</p>
-      <p>My work has helped drive a Billboard Top 3 album, GRAMMY wins and multiple nominations, a Mercury Prize win, and a run of UK Top 5 chart placements — as well as building smart, efficient and capable teams across multiple disciplines.</p>
-      <p>I'm most interested in the nexus of online marketing, owned audience growth and eCommerce — real results over optics, and turning the what, where, why and how into language that directly helps artists, managers and executives make decisions.</p>
-      <p>I have a fiercely independent mindset, which continues to form the core of my approach to work and people.</p>
-      <p>To discuss a one-off consultation, a wider or ongoing project, or just catch up on the latest in the music industry, shoot me an email.</p>
-      <p><a href="mailto:hello@tmdigital.music" class="email-link">hello@tmdigital.music</a></p>
-    </div>
- 
-    <div class="section-head" style="margin-top: 2.6em;">
-      <h2 class="highlighted">Services</h2>
-    </div>
- 
-    <div class="chart-row">
-      <div>
-        <h3>Artist &amp; campaign strategy</h3>
-        <ul>
-          <li>Digital channel health checks</li>
-          <li>Ecommerce / D2C setup &amp; strategy</li>
-          <li>Email / CRM planning &amp; execution</li>
-          <li>Digital advertising planning &amp; execution</li>
-          <li>Marketing strategy</li>
-          <li>DSP &amp; social channel exploitation</li>
-          <li>Rollout planning</li>
-          <li>Release teasing</li>
-          <li>Release day checklists</li>
-          <li>Audience capture planning</li>
-          <li>Performance analysis</li>
-          <li>Campaign recaps</li>
-        </ul>
-      </div>
-    </div>
- 
-    <div class="chart-row">
-      <div>
-        <h3>Data analysis</h3>
-        <ul>
-          <li>Ecommerce / D2C sales data</li>
-          <li>DSP performance — release &amp; catalogue</li>
-          <li>Social channel &amp; content engagement</li>
-          <li>Audience &amp; segmentation</li>
-          <li>Revenue analysis</li>
-        </ul>
-      </div>
-    </div>
- 
-    <div class="chart-row">
-      <div>
-        <h3>Catalogue distribution &amp; exploitation</h3>
-        <ul>
-          <li>Platform distribution</li>
-          <li>Rights management</li>
-          <li>Conflict negotiation</li>
-          <li>Deal analysis &amp; breakdowns</li>
-        </ul>
-      </div>
-    </div>
- 
-    <div class="chart-row">
-      <div>
-        <h3>Team setup &amp; management</h3>
-        <ul>
-          <li>Team assembly &amp; communication flow</li>
-          <li>Tool / stack recommendations</li>
-          <li>Identifying roadblocks &amp; solutions</li>
-          <li>Individual &amp; team mentorship</li>
-        </ul>
-      </div>
-    </div>
- 
-    <div class="small-print">
-      <b>Not the right fit —</b> social media channel &amp; calendar management, content creation, web design, artist management, A&amp;R.
-    </div>
+<body id="top">
 
-    </div>
- 
-    <nav id="menu">
-      <span data-target="testimonials" tabindex="0" role="button">Testimonials</span>
-      <span data-target="previous" tabindex="0" role="button">Work</span>
-      <span data-target="kindred" tabindex="0" role="button">Kindred spirits</span>
-      <span data-target="links" tabindex="0" role="button">Links</span>
+  <header class="site-header">
+    <a href="#top" class="wordmark">TMDigital</a>
+    <nav aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="mailto:hello@tmdigital.music" class="btn-email">Email</a>
     </nav>
- <div id="previous" class="section">
-      <div class="byline">Via TMDigital</div>
-      <ul class="artist-list">
-        <li>Cults</li>
-        <li>First Word Records</li>
-        <li>Gabriel Gundacker</li>
-        <li>Sub Urban</li>
-        <li>The Universe As We Know It</li>
-      </ul>
+  </header>
 
-      <div class="byline" style="margin-top: 2.2em;">Via Ninja Tune</div>
-      <ul class="artist-list">
-        <li>Actress</li>
-        <li>Amon Tobin</li>
-        <li>Bicep</li>
-        <li>Black Country, New Road</li>
-        <li>Bonobo</li>
-        <li>The Bug</li>
-        <li>The Cinematic Orchestra</li>
-        <li>Coldcut</li>
-        <li>Daedelus</li>
-        <li>DJ Food</li>
-        <li>DJ Seinfeld</li>
-        <li>Dorian Concept</li>
-        <li>Elkka</li>
-        <li>Fcukers</li>
-        <li>Fink</li>
-        <li>Floating Points</li>
-        <li>Forest Swords</li>
-        <li>Glass Beams</li>
-        <li>The Heavy</li>
-        <li>Helena Hauff</li>
-        <li>I.JORDAN</li>
-        <li>Julianna Barwick</li>
-        <li>Kae Tempest</li>
-        <li>Kelis</li>
-        <li>Kid Koala</li>
-        <li>King Geedorah (MF DOOM)</li>
-        <li>Leon Vynehall</li>
-        <li>Little Dragon</li>
-        <li>Machinedrum</li>
-        <li>Maribou State</li>
-        <li>Marie Davidson</li>
-        <li>Martyn</li>
-        <li>Metronomy</li>
-        <li>Nilüfer Yanya</li>
-        <li>ODESZA</li>
-        <li>Peggy Gou</li>
-        <li>Portico Quartet</li>
-        <li>Roots Manuva</li>
-        <li>Run The Jewels</li>
-        <li>salute</li>
-        <li>Tycho</li>
-        <li>A Winged Victory For The Sullen</li>
-        <li>Yaya Bey</li>
-        <li>yeule</li>
-        <li>Young Fathers</li>
-      </ul>
+  <main>
+    <section class="hero">
+      <h1>Bespoke consulting for the music industry.</h1>
+      <div class="intro">
+        <p>Hello, I'm Tom — a London born, Yorkshire raised, Los Angeles based music and marketing executive, with 20 years experience building and leading digital strategy for independent music.</p>
+        <p>To discuss a one-off consultation, a wider or ongoing project, or just catch up on the latest in the music industry, shoot me an email.</p>
+        <a href="mailto:hello@tmdigital.music" class="email-link">hello@tmdigital.music</a>
+      </div>
+    </section>
 
-      <div class="byline" style="margin-top: 2.2em;">Via Brainfeeder</div>
-      <ul class="artist-list">
-        <li>Daedelus</li>
-        <li>Genevieve Artadi</li>
-        <li>Georgia Anne Muldrow</li>
-        <li>Hiatus Kaiyote</li>
-        <li>Iglooghost</li>
-        <li>Jameszoo</li>
-        <li>Kamasi Washington</li>
-        <li>Lapalux</li>
-        <li>Louis Cole</li>
-        <li>Martyn</li>
-        <li>Matthewdavid</li>
-        <li>Mr. Oizo</li>
-        <li>Ras G</li>
-        <li>Ross From Friends</li>
-        <li>Teebs</li>
-        <li>Thundercat</li>
-        <li>Tokimonsta</li>
-      </ul>
-    </div>
- 
-    <div id="links" class="section">
-      <ul class="linklist">
-        <li><a href="https://www.linkedin.com/in/tom-macdonald-b656b111/" target="_blank">LinkedIn</a></li>
-        <li><a href="https://substack.com/@tommmacdonald/posts" target="_blank">Substack</a></li>
-        <li><a href="https://bandcamp.com/tommmacdonald/playlist/for-2025" target="_blank">Bandcamp</a></li>
-        <li><a href="https://www.last.fm/user/tommmacdonald/library/artists" target="_blank">Last.fm</a></li>
-      </ul>
-    </div>
- 
-    <div id="testimonials" class="section">
-      <div class="quote-box">
-        <p>I cannot recommend Tom more highly. He's a brilliant digital exec, fantastic human and has been an invaluable resource to Merlin and me for years.</p>
-        <div class="attrib">Jim Mahoney — SVP Member &amp; Partner Success, Merlin</div>
+    <section class="record" aria-label="Track record">
+      <p class="eyebrow">My work has helped drive</p>
+      <div class="record-grid">
+        <div>Billboard Top 3 &amp; multiple Top 200 Albums</div>
+        <div>GRAMMY win &amp; multiple nominations</div>
+        <div>Mercury Prize win &amp; multiple nominations</div>
+        <div>Multiple UK Chart Top 5 &amp; Top 40 placements</div>
+        <div>Billions of Streams</div>
+        <div>Millions of Physical Sales</div>
       </div>
- 
-      <div class="quote-box">
-        <p>Tom was an early visionary and understood the power YouTube can bring to artist development before most of the industry did.</p>
-        <div class="attrib">Eduard Castelló — Director of Independent Music Business Development &amp; Partnerships, YouTube</div>
+    </section>
+
+    <section class="statements">
+      <p>I'm most interested in the nexus of online marketing, owned audience growth and eCommerce — real results over optics, and turning the what, where, why and how into language that directly helps artists, managers and executives make decisions.</p>
+      <p>I have a fiercely independent mindset, which has helped form the core of my approach to work and people, whilst building smart, efficient and capable teams across multiple disciplines.</p>
+    </section>
+
+    <section id="services" class="block">
+      <h2><span class="mark">Services</span></h2>
+      <div class="services-grid">
+        <div class="card">
+          <h3>Artist &amp; campaign strategy</h3>
+          <ul>
+            <li>Digital channel health checks</li>
+            <li>Ecommerce / D2C setup &amp; strategy</li>
+            <li>Email / CRM planning &amp; execution</li>
+            <li>Digital advertising planning &amp; execution</li>
+            <li>Marketing strategy</li>
+            <li>DSP &amp; social channel exploitation</li>
+            <li>Rollout planning</li>
+            <li>Release teasing</li>
+            <li>Release day checklists</li>
+            <li>Audience capture planning</li>
+            <li>Performance analysis</li>
+            <li>Campaign recaps</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Data analysis</h3>
+          <ul>
+            <li>Ecommerce / D2C sales data</li>
+            <li>DSP performance — release &amp; catalogue</li>
+            <li>Social channel &amp; content engagement</li>
+            <li>Audience &amp; segmentation</li>
+            <li>Revenue analysis</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Catalogue distribution &amp; exploitation</h3>
+          <ul>
+            <li>Platform distribution</li>
+            <li>Rights management</li>
+            <li>Conflict negotiation</li>
+            <li>Deal analysis &amp; breakdowns</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Team setup &amp; management</h3>
+          <ul>
+            <li>Team assembly &amp; communication flow</li>
+            <li>Tool / stack recommendations</li>
+            <li>Identifying roadblocks &amp; solutions</li>
+            <li>Individual &amp; team mentorship</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fit"><strong>Not the right fit —</strong> social media channel &amp; calendar management, content creation, web design, artist management, A&amp;R.</p>
+    </section>
+
+    <section id="work" class="block">
+      <h2><span class="mark">Work</span></h2>
+      <p class="work-sub">Artists and labels I've worked with.</p>
+      <div class="work-blocks">
+
+        <div class="work-block">
+          <div class="work-label"><h3>Via TMDigital</h3></div>
+          <ul class="names work-body">
+            <li>Cults</li>
+            <li>First Word Records</li>
+            <li>Gabriel Gundacker</li>
+            <li>Kevin Kusatsu</li>
+            <li>Mad Decent</li>
+            <li>Sub Urban</li>
+            <li>The Universe As We Know It</li>
+          </ul>
+        </div>
+
+        <div class="work-block">
+          <div class="work-label">
+            <h3>Via Ninja Tune</h3>
+            <p>(inc. Big Dada, Brainfeeder etc)</p>
+          </div>
+          <div class="work-body">
+            <ul class="names">
+              <li>Bonobo</li>
+              <li>ODESZA</li>
+              <li>Thundercat</li>
+              <li>Bicep</li>
+              <li>Floating Points</li>
+              <li>Kamasi Washington</li>
+              <li>The Cinematic Orchestra</li>
+              <li>Hiatus Kaiyote</li>
+            </ul>
+            <ul class="names" id="all-artists" hidden>
+              <li>Actress</li>
+              <li>Amon Tobin</li>
+              <li>Austin Peralta</li>
+              <li>Barry Can't Swim</li>
+              <li>Black Country, New Road</li>
+              <li>Blockhead</li>
+              <li>Brandon Coleman</li>
+              <li>The Bug</li>
+              <li>Busdriver</li>
+              <li>Coldcut</li>
+              <li>Daedelus</li>
+              <li>Diplo</li>
+              <li>DJ Food</li>
+              <li>DJ Paypal</li>
+              <li>DJ Seinfeld</li>
+              <li>Dorian Concept</li>
+              <li>Elkka</li>
+              <li>FaltyDL</li>
+              <li>Fcukers</li>
+              <li>Fink</li>
+              <li>Forest Swords</li>
+              <li>Genevieve Artadi</li>
+              <li>Georgia Anne Muldrow</li>
+              <li>Glass Beams</li>
+              <li>The Heavy</li>
+              <li>Helena Hauff</li>
+              <li>I.JORDAN</li>
+              <li>Iglooghost</li>
+              <li>Illum Sphere</li>
+              <li>The Invisible</li>
+              <li>Jaga Jazzist</li>
+              <li>Jameszoo</li>
+              <li>Jordan Rakei</li>
+              <li>Julianna Barwick</li>
+              <li>Kae Tempest</li>
+              <li>Kasbo</li>
+              <li>Kelis</li>
+              <li>Kid Koala</li>
+              <li>King Geedorah (MF DOOM)</li>
+              <li>King Midas Sound</li>
+              <li>Kuedo</li>
+              <li>Kutmah</li>
+              <li>Lapalux</li>
+              <li>Leon Vynehall</li>
+              <li>Little Dragon</li>
+              <li>Lorn</li>
+              <li>Louis Cole</li>
+              <li>LP Giobbi</li>
+              <li>Lukid</li>
+              <li>Machinedrum</li>
+              <li>Maribou State</li>
+              <li>Marie Davidson</li>
+              <li>Martyn</li>
+              <li>Matthewdavid</li>
+              <li>Metronomy</li>
+              <li>The Midnight</li>
+              <li>Miguel Atwood-Ferguson</li>
+              <li>Modeselektor</li>
+              <li>Mono/Poly</li>
+              <li>Mr. Oizo</li>
+              <li>Mr. Scruff</li>
+              <li>Nabihah Iqbal</li>
+              <li>Nilüfer Yanya</li>
+              <li>nimino</li>
+              <li>Octo Octa</li>
+              <li>Peggy Gou</li>
+              <li>Portico Quartet</li>
+              <li>PVA</li>
+              <li>RAC</li>
+              <li>Ras G</li>
+              <li>Romare</li>
+              <li>Roots Manuva</li>
+              <li>Ross From Friends</li>
+              <li>Run The Jewels</li>
+              <li>salute</li>
+              <li>Samiyam</li>
+              <li>Sampa The Great</li>
+              <li>Taylor McFerrin</li>
+              <li>Teebs</li>
+              <li>Tiga</li>
+              <li>Tokimonsta</li>
+              <li>TSHA</li>
+              <li>Tycho</li>
+              <li>Visionist</li>
+              <li>Wagon Christ</li>
+              <li>Weval</li>
+              <li>What So Not</li>
+              <li>A Winged Victory For The Sullen</li>
+              <li>Yaya Bey</li>
+              <li>yeule</li>
+              <li>Young Fathers</li>
+              <li>Yppah</li>
+              <li>Zomby</li>
+            </ul>
+            <button type="button" class="toggle" id="toggle" aria-expanded="false" aria-controls="all-artists">
+              <span id="toggle-label">Show all artists (101)</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="testimonials" class="block">
+      <h2><span class="mark">Testimonials</span></h2>
+      <div class="quotes">
+        <figure>
+          <blockquote>“I cannot recommend Tom more highly. He's a brilliant digital exec, fantastic human and has been an invaluable resource to Merlin and me for years.”</blockquote>
+          <figcaption><strong>Jim Mahoney</strong> — SVP Member &amp; Partner Success, Merlin</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Tom was an early visionary and understood the power YouTube can bring to artist development before most of the industry did.”</blockquote>
+          <figcaption><strong>Eduard Castelló</strong> — Director of Independent Music Business Development &amp; Partnerships, YouTube</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-cols">
+      <div>
+        <p class="eyebrow">Elsewhere</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/tom-macdonald-b656b111/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://substack.com/@tommmacdonald/posts" target="_blank" rel="noopener">Substack</a></li>
+          <li><a href="https://bandcamp.com/tommmacdonald/playlist/for-2025" target="_blank" rel="noopener">Bandcamp</a></li>
+          <li><a href="https://www.last.fm/user/tommmacdonald/library/artists" target="_blank" rel="noopener">Last.fm</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Kindred spirits</p>
+        <ul>
+          <li><a href="https://www.rarelyunable.com/" target="_blank" rel="noopener">Rarely Unable</a></li>
+          <li><a href="https://www.instagram.com/danwongphoto/" target="_blank" rel="noopener">Dan Wong Photography</a></li>
+          <li><a href="https://chaostheorymusic.co.uk/" target="_blank" rel="noopener">Chaos Theory Music</a></li>
+          <li><a href="https://www.firstterracerecords.com/" target="_blank" rel="noopener">First Terrace Records</a></li>
+          <li><a href="https://elliotseeds.com" target="_blank" rel="noopener">Elliot Seeds</a></li>
+        </ul>
       </div>
     </div>
- 
-    <div id="kindred" class="section">
-      <ul class="linklist">
-        <li><a href="https://www.rarelyunable.com/" target="_blank">Rarely Unable</a></li>
-        <li><a href="https://www.instagram.com/danwongphoto/" target="_blank">Dan Wong Photography</a></li>
-        <li><a href="https://chaostheorymusic.co.uk/" target="_blank">Chaos Theory Music</a></li>
-        <li><a href="https://www.firstterracerecords.com/" target="_blank">First Terrace Records</a></li>
-      </ul>
-    </div>
- 
-    <footer>
-      <span>© 2026 TMDigital</span>
-      <span>All rights reserved</span>
-    </footer>
- 
-  </div>
- 
+    <p class="copyright">© 2026 TMDigital. All rights reserved.</p>
+  </footer>
+
   <script>
-    const spans = document.querySelectorAll('nav span');
-    const sections = document.querySelectorAll('.section');
- 
-    spans.forEach(span => {
-      const activate = () => {
-        const target = span.dataset.target;
-        const isOpen = document.getElementById(target).classList.contains('open');
- 
-        sections.forEach(s => s.classList.remove('open'));
-        spans.forEach(s => s.classList.remove('active'));
- 
-        if (!isOpen) {
-          document.getElementById(target).classList.add('open');
-          span.classList.add('active');
-        }
-      };
- 
-      span.addEventListener('click', activate);
-      span.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate();
-        }
+    (function () {
+      var btn = document.getElementById('toggle');
+      var list = document.getElementById('all-artists');
+      var label = document.getElementById('toggle-label');
+      var total = 101;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        list.hidden = open;
+        label.textContent = open ? 'Show all artists (' + total + ')' : 'Hide all artists';
       });
-    });
+    })();
   </script>
 
- 
 </body>
 </html>
